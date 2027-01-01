@@ -421,6 +421,8 @@
     </style>
   <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#7c3aed">
+<meta name="clipia-build" content="2027-01-01-08produits-v2">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clipia">
@@ -1279,6 +1281,24 @@
 
     renderGrid();
     </script>
-    <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});}</script>
+    <script>
+    // PWA : enregistrement du service worker + mise à jour automatique.
+    // Quand un nouveau SW prend le contrôle, la page se recharge UNE fois
+    // (garde anti-boucle) pour servir la dernière version publiée.
+    if ('serviceWorker' in navigator) {
+      var clipiaHadController = !!navigator.serviceWorker.controller;
+      var clipiaReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!clipiaHadController || clipiaReloaded) return;
+        clipiaReloaded = true;
+        window.location.reload();
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          if (reg) { try { reg.update(); } catch (e) {} }
+        }).catch(function () {});
+      });
+    }
+    </script>
 </body>
 </html>
