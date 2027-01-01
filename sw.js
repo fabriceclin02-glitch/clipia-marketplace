@@ -5,7 +5,7 @@
 // Mise à jour automatique : skipWaiting + clients.claim — le nouveau SW prend
 // le contrôle dès son installation, sans attendre la fermeture de l'app, et la
 // page se recharge proprement une fois (script dans index.html).
-const VERSION = 'mk-v3';
+const VERSION = 'mk-v4';
 const CACHE = 'clipia-marketplace-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
